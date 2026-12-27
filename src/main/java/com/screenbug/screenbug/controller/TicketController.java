@@ -2,6 +2,7 @@ package com.screenbug.screenbug.controller;
 
 import com.screenbug.screenbug.entity.Statut;
 import com.screenbug.screenbug.entity.Ticket;
+import com.screenbug.screenbug.repository.TicketRepository;
 import com.screenbug.screenbug.service.TicketService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.FileSystemResource;
@@ -11,6 +12,7 @@ import org.springframework.http.MediaTypeFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import java.io.File;
 import java.io.IOException;
 import java.util.List;
 
@@ -21,6 +23,9 @@ public class TicketController {
 
     @Autowired
     private TicketService ticketService;
+
+    @Autowired
+    private TicketRepository ticketRepository;
 
     @PostMapping
     public Ticket creer(@RequestParam String titre,
@@ -52,6 +57,17 @@ public class TicketController {
                                 @RequestParam(required = false) Long developpeurId,
                                 @RequestParam(required = false) String solution) {
         return ticketService.changerStatut(id, statut, developpeurId, solution);
+    }
+
+    // Supprimer un ticket et sa vidéo
+    @DeleteMapping("/{id}")
+    public void supprimer(@PathVariable Long id) {
+        Ticket ticket = ticketRepository.findById(id).get();
+        ticketRepository.delete(ticket);
+
+        if (ticket.getVideoPath() != null) {
+            new File("uploads", new File(ticket.getVideoPath()).getName()).delete();
+        }
     }
 
     @GetMapping("/video/{nomFichier}")

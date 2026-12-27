@@ -28,6 +28,18 @@ export default function Tickets() {
     navigate("/");
   };
 
+  const supprimer = async (id) => {
+    if (!window.confirm("Supprimer ce ticket et sa vidéo ?")) return;
+    setErreur("");
+    try {
+      await axios.delete(`${API}/${id}`);
+      setTickets((liste) => liste.filter((t) => t.id !== id));
+    } catch {
+      setErreur("Suppression impossible");
+      window.alert("Suppression impossible");
+    }
+  };
+
   return (
     <div className="page">
       <header className="entete">
@@ -62,6 +74,10 @@ export default function Tickets() {
               src={`${API}/video/${encodeURIComponent(t.videoPath.split(/[\\/]/).pop())}`} />
           )}
           {t.solution && <p><b>Solution :</b> {t.solution}</p>}
+          <button style={{ background: "#dc2626", marginTop: 12 }}
+            onClick={() => supprimer(t.id)}>
+            Supprimer
+          </button>
         </article>
       ))}
     </div>
