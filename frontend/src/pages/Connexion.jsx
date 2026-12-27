@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 
 export default function Connexion() {
@@ -37,6 +37,7 @@ export default function Connexion() {
         onChange={(e) => setMotDePasse(e.target.value)} required />
       <button type="submit">Se connecter</button>
       {erreur && <p className="erreur">{erreur}</p>}
+      <Link to="/inscription">Créer un compte</Link>
     </form>
   );
 }

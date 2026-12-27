@@ -1,0 +1,22 @@
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stats button {
+  background: white;
+  color: #4f46e5;
+}
+
+.stats button.actif {
+  background: #4f46e5;
+  color: white;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}

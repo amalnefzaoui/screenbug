@@ -39,6 +39,9 @@ export default function Tickets() {
       </header>
 
       <Link to="/nouveau">+ Nouveau ticket</Link>
+      {user.role !== "UTILISATEUR" && (
+        <> | <Link to="/dashboard">Dashboard</Link></>
+      )}
 
       {chargement && <p>Chargement...</p>}
       {erreur && <p className="erreur">{erreur}</p>}

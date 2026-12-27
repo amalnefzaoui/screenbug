@@ -3,6 +3,7 @@ import Connexion from "./pages/Connexion";
 import Inscription from "./pages/Inscription";
 import Tickets from "./pages/Tickets";
 import NouveauTicket from "./pages/NouveauTicket";
+import Dashboard from "./pages/Dashboard";
 
 export default function App() {
   return (
@@ -12,6 +13,7 @@ export default function App() {
         <Route path="/inscription" element={<Inscription />} />
         <Route path="/tickets" element={<Tickets />} />
         <Route path="/nouveau" element={<NouveauTicket />} />
+        <Route path="/dashboard" element={<Dashboard />} />
       </Routes>
     </BrowserRouter>
   );
